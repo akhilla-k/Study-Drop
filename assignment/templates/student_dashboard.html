@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Available Assignments</h3>
+
+<ul>
+{% for a in assignments %}
+<li>
+<b>{{ a.title }}</b> <br>
+Deadline: {{ a.deadline }} <br>
+<a href="{% url 'upload' a.id %}">Upload</a>
+</li>
+{% endfor %}
+</ul>
+
+<h3>Your Submissions</h3>
+<ul>
+{% for s in submissions %}
+<li>
+{{ s.assignment.title }} |
+Marks: {{ s.marks|default:"Pending" }}
+</li>
+{% endfor %}
+</ul>
+{% endblock %}

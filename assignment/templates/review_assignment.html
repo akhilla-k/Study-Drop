@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Review Assignment</h3>
+
+<p>Student: {{ submission.student.username }}</p>
+<a href="{{ submission.file.url }}">Download File</a>
+
+<form method="post">
+{% csrf_token %}
+{{ form.as_p }}
+<button type="submit">Save</button>
+</form>
+{% endblock %}

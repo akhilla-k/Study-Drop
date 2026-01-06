@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Student Submissions</h3>
+
+<ul>
+{% for s in submissions %}
+<li>
+{{ s.student.username }} –
+{{ s.assignment.title }}
+<a href="{% url 'review' s.id %}">Review</a>
+</li>
+{% endfor %}
+</ul>
+{% endblock %}

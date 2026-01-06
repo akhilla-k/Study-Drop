@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Study Drop</title>
+</head>
+<body>
+<h2>Study Drop – Assignment Portal</h2>
+
+{% if user.is_authenticated %}
+<p>
+Welcome {{ user.username }} |
+<a href="{% url 'logout' %}">Logout</a>
+</p>
+{% endif %}
+<hr>
+
+{% block content %}{% endblock %}
+</body>
+</html>
